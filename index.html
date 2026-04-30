@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Шелли — Вики Билды</title>
+    <style>
+        :root { --brawl-yellow: #f1c40f; --brawl-blue: #1a2a6c; --brawl-dark: #2c3e50; }
+        body { background: var(--brawl-blue); color: white; font-family: 'Arial', sans-serif; margin: 0; padding: 20px; }
+        .container { max-width: 900px; margin: auto; background: rgba(0,0,0,0.5); padding: 20px; border-radius: 20px; border: 4px solid var(--brawl-yellow); }
+        h1, h2 { color: var(--brawl-yellow); text-transform: uppercase; text-shadow: 2px 2px #000; text-align: center; }
+        
+        /* Вкладки */
+        .tabs { display: flex; justify-content: center; gap: 10px; margin-bottom: 20px; flex-wrap: wrap; }
+        .tab-btn { background: var(--brawl-dark); color: white; border: 2px solid white; padding: 10px 20px; cursor: pointer; border-radius: 10px; font-weight: bold; }
+        .tab-btn.active { background: var(--brawl-yellow); color: black; border-color: black; }
+        .content-section { display: none; animation: fadeIn 0.5s; }
+        .content-section.active { display: block; }
+
+        /* Карточки способностей */
+        .ability-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 15px; }
+        .ability-card { background: #fff; color: #000; padding: 15px; border-radius: 15px; border-left: 10px solid; position: relative; }
+        .gadget { border-color: #00a2ff; }
+        .star-power { border-color: #ffcc00; }
+        .hypercharge { border-color: #cc00ff; }
+        .ability-card h3 { margin-top: 0; color: #333; }
+        
+        /* Скины и фразы */
+        .skin-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
+        .skin-item { background: var(--brawl-dark); padding: 10px; border-radius: 10px; text-align: center; font-size: 14px; border: 1px solid var(--brawl-yellow); }
+        .quotes-box { background: #000; padding: 15px; border-radius: 10px; font-style: italic; color: #00ff00; height: 200px; overflow-y: scroll; border: 1px solid #333; }
+
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <img src="https://art.pixilart.com/8db55519808d43d.png" style="display:block; margin:auto; width:120px;">
+    <h1>Шелли Шотган</h1>
+    <p style="text-align:center;">Класс: Урон | Редкость: Начальный боец</p>
+
+    <div class="tabs">
+        <button class="tab-btn active" onclick="openTab(event, 'builds')">Способности</button>
+        <button class="tab-btn" onclick="openTab(event, 'skins')">Скины</button>
+        <button class="tab-btn" onclick="event, openTab(event, 'tips')">Советы</button>
+        <button class="tab-btn" onclick="openTab(event, 'quotes')">Фразы</button>
+    </div>
+
+    <div id="builds" class="content-section active">
+        <h2>Гаджеты и Пассивки</h2>
+        <div class="ability-grid">
+            <div class="ability-card gadget">
+                <h3>🔵 Перемотка</h3>
+                <p>Шелли делает рывок на 2,67 клетки и полностью восстанавливает боеприпасы.</p>
+            </div>
+            <div class="ability-card gadget">
+                <h3>🔵 Стрельба по тарелкам</h3>
+                <p>Дальность увеличивается до 10 клеток, разброс меньше на 50%. (3 выстрела).</p>
+            </div>
+            <div class="ability-card star-power">
+                <h3>🟡 Контузия</h3>
+                <p>Супер Шелли замедляет врагов на 2 секунды.</p>
+            </div>
+            <div class="ability-card star-power">
+                <h3>🟡 Аптечка</h3>
+                <p>Мгновенно восстанавливает 2340 HP, когда здоровье ниже 40%.</p>
+            </div>
+            <div class="ability-card hypercharge">
+                <h3>🟣 Гиперзаряд: Двустволка</h3>
+                <p>Ширина Супера +33%. Скорость +20%, Урон +5%, Щит +5%.</p>
+            </div>
+        </div>
+    </div>
+
+    <div id="skins" class="content-section">
+        <h2>Гардероб</h2>
+        <div class="skin-list">
+            <div class="skin-item">Бандитка Шелли</div>
+            <div class="skin-item">Звёздная Шелли</div>
+            <div class="skin-item">Ведьма Шелли</div>
+            <div class="skin-item">Принцесса Шелли</div>
+            <div class="skin-item">Классическая Шелли</div>
+            <div class="skin-item">Колдунья Шелли</div>
+            <div class="skin-item">Танцовщица Шелли</div>
+            <div class="skin-item">Squad Busters Шелли</div>
+        </div>
+    </div>
+
+    <div id="tips" class="content-section">
+        <h2>Советы от Профи</h2>
+        <ul style="line-height: 1.6;">
+            <li>Используй кусты для внезапного Супера в упор.</li>
+            <li>«Контузия» помогает догнать быстрых врагов или убежать.</li>
+            <li>Супер может перебить чужой Супер (например, Фрэнка или Кольта).</li>
+            <li>Гаджет «Стрельба по тарелкам» делает тебя опасным даже для снайперов.</li>
+        </ul>
+    </div>
+
+    <div id="quotes" class="content-section">
+        <h2>Голос бойца</h2>
+        <div class="quotes-box">
+            <p>- "Let's go!" (Вперёд!)</p>
+            <p>- "Bling Bling!" (Золотце!)</p>
+            <p>- "Boom!" (Бум!)</p>
+            <p>- "Fantastic!" (Фантастика!)</p>
+            <p>- "Winning!" (Победа!)</p>
+            <p>- "Nooo!" (Не-ет!)</p>
+        </div>
+    </div>
+
+</div>
+
+<script>
+    function openTab(evt, sectionName) {
+        var i, content, tablinks;
+        content = document.getElementsByClassName("content-section");
+        for (i = 0; i < content.length; i++) { content[i].className = content[i].className.replace(" active", ""); }
+        tablinks = document.getElementsByClassName("tab-btn");
+        for (i = 0; i < tablinks.length; i++) { tablinks[i].className = tablinks[i].className.replace(" active", ""); }
+        document.getElementById(sectionName).className += " active";
+        evt.currentTarget.className += " active";
+    }
+</script>
+
+</body>
+</html>
